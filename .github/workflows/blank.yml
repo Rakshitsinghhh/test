@@ -3,16 +3,15 @@ name: Automatic Schedule Test
 on:
   workflow_dispatch:
   schedule:
-    - cron: '*/10 * * * *'
-      timezone: 'Asia/Kolkata'
+    - cron: '*/5 * * * *'
 
 jobs:
   test:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Check automatic execution
+      - name: Test automatic execution
         run: |
-          echo "Workflow is running successfully"
+          echo "Automatic workflow is working"
           echo "Trigger: ${{ github.event_name }}"
           date -u
