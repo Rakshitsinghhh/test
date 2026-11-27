@@ -1,23 +1,15 @@
 name: Automatic Schedule Test
 
 on:
-  push:
-    branches:
-      - main
-
   workflow_dispatch:
-
-  schedule:
-    - cron: '3,13,23,33,43,53 * * * *'
 
 jobs:
   test:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Check execution
+      - name: External scheduler test
         run: |
-          echo "Workflow is working"
+          echo "External scheduler is working!"
           echo "Trigger: ${{ github.event_name }}"
-          echo "Current time:"
           TZ=Asia/Kolkata date
